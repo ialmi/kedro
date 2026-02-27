@@ -56,7 +56,14 @@ def test_environment_variable_logging_config(monkeypatch, tmp_path):
 
 def test_configure_logging():
     logging_config = {"version": 1, "loggers": {"kedro": {"level": "WARNING"}}}
-    configure_logging(logging_config)
+    configure_logging(logging_config, False)
+    assert LOGGING.data == logging_config
+    assert logging.getLogger("kedro").level == logging.WARNING
+
+
+def test_preserve_logging_configure_logging():
+    logging_config = {"version": 1, "loggers": {"kedro": {"level": "WARNING"}}}
+    configure_logging(logging_config, True)
     assert LOGGING.data == logging_config
     assert logging.getLogger("kedro").level == logging.WARNING
 

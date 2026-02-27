@@ -297,7 +297,7 @@ settings = _ProjectSettings()
 pipelines = _ProjectPipelines()
 
 
-def configure_project(package_name: str) -> None:
+def configure_project(package_name: str, preserve_logging: bool = False) -> None:
     """Configure a Kedro project by populating its settings with values
     defined in user's settings.py and pipeline_registry.py.
     """
@@ -314,7 +314,7 @@ def configure_project(package_name: str) -> None:
     global PACKAGE_NAME  # noqa: PLW0603
     PACKAGE_NAME = package_name
 
-    if PACKAGE_NAME:
+    if PACKAGE_NAME and not preserve_logging:
         LOGGING.set_project_logging(PACKAGE_NAME)
 
 
